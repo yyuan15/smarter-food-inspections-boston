@@ -1,0 +1,6 @@
+# raw city export (~900k rows) is re-downloaded by the notebook
+data/raw/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.venv/
