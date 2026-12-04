@@ -1,0 +1,5 @@
+,ROC-AUC,PR-AUC,Brier,Precision@100 / month
+Historical-risk baseline,0.685,0.367,0.161,0.406
+Logistic regression,0.705,0.388,0.154,0.43
+LightGBM,0.707,0.391,0.153,0.433
+Random,0.5,0.216,,0.216

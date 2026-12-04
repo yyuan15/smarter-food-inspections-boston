@@ -4,3 +4,4 @@ matplotlib
 scikit-learn
 lightgbm
 shap
+scipy>=1.9
