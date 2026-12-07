@@ -24,7 +24,7 @@ MIT 15.774 AI for Operations — final project, Group 22 (Jiayi Chen, Miranda Qu
 | `inspection_scheduling.ipynb` | The optimization model (capacity, inspection-frequency rule, neighborhood coverage), three policies compared under it on realized outcomes, and sensitivity to capacity, coverage and the frequency limit |
 | `data/processed/model_table.csv` | One row per estimated routine inspection, 2020–2026 (43,895 rows); 28 features + `serious` target + `split` (train 2020–23 / valid 2024 / test 2025–26) |
 | `outputs/test_predictions.csv` | Test-period predictions (13,102 rows): `p_baseline`, `p_logistic`, `p_lightgbm` and the inputs the scheduling policies need |
-| `outputs/scheduling_*.csv` | Scheduling results: policy comparison, cost of each rule, frontier, capacity sensitivity, frequency-limit sensitivity (`scheduling_annual_rule.csv`), results by year, and the month-by-month schedule under each policy |
+| `outputs/scheduling_*.csv` | Scheduling results: policy comparison, LightGBM vs. logistic regression as the score, cost of each rule, frontier, capacity sensitivity, frequency-limit sensitivity (`scheduling_annual_rule.csv`), results by year, and the month-by-month schedule under each policy |
 | `docs/project_proposal.pdf` | Project proposal |
 
 ## Changes after the proposal feedback
@@ -68,6 +68,7 @@ Every schedule is scored on the outcomes actually recorded at the inspections it
 - The frequency rule takes 48% of the slots at this capacity, and overdue establishments are not riskier than the rest (19.1 vs. 21.8 serious per 100). From 200 inspections a month the rule costs 3 per 100 or less; an 18-month limit instead of 12 would cost 1.4 instead of 9.0.
 - The two rules cannot both be met in 5 of 23 months (4% of coverage-floor slots missed); the frequency rule has priority.
 - The LightGBM gain over the historical rate is +1.4 per 100 under the rules (95% CI 0.1 to 2.8) and comes from 2025; in 2026 the two are tied. The robust result is risk-based versus time-based scheduling, not the choice of risk model.
+- Scheduling with the logistic-regression score instead of LightGBM gives the same result: 32.3 vs. 32.4 per 100 under the rules (95% CI of the difference −0.8 to 1.1), with 88% of the scheduled inspections in common (`outputs/scheduling_model_choice.csv`).
 - Results are retrospective re-orderings of inspections Boston actually made, not causal estimates.
 
 ## Key data decisions

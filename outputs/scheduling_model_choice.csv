@@ -1,0 +1,3 @@
+constraints,LightGBM,Logistic regression,difference,95% CI,months LightGBM ahead (of 23),share of picks in common
+capacity + frequency + coverage,32.43478260869565,32.26086956521739,0.1739130434782581,-0.8 – 1.1,8,0.8826086956521739
+capacity only (plain ranking),43.47826086956522,43.56521739130435,-0.0869565217391326,-1.3 – 1.0,9,0.828695652173913
